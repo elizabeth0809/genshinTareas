@@ -6,21 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-       public function up(): void
+    public function up(): void
     {
         Schema::create('enemigos', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
             $table->text('descripcion');
             $table->string('grupo');
-            $table->integer('elemento');
-            $table->integer('tipo');
-            $table->string('categoria');
-            $table->integer('ubicacion');
+
+            // ✅ DEJAR SOLO ESTAS:
+            $table->unsignedBigInteger('elemento');
+            $table->unsignedBigInteger('tipo');
+            $table->unsignedBigInteger('categoria');
+            $table->unsignedBigInteger('ubicacion');
+            
             $table->timestamps();
+
+            // Agregar las foreign keys
+            $table->foreign('elemento')->references('id')->on('elementos')->onDelete('cascade');
+            $table->foreign('tipo')->references('id')->on('tipo_enemigo')->onDelete('cascade');
+            $table->foreign('categoria')->references('id')->on('categoria_enemigo')->onDelete('cascade');
+            $table->foreign('ubicacion')->references('id')->on('nacion')->onDelete('cascade');
         });
     }
    

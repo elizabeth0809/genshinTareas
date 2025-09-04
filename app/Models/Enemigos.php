@@ -10,6 +10,7 @@ class Enemigos extends Model
     protected $fillable = [
         'nombre',
         'descripcion',
+        'grupo',
         'elemento',
         'tipo',
         'categoria',

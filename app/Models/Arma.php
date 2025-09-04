@@ -11,10 +11,11 @@ class Arma extends Model
     protected $fillable = [
         'nombre',
         'descripcion',
-        'arma',
-        'tipo',
+        'pasiva',
         'rareza',
-        'img'
+        'img',
+        'tipo_arma'
+
     ];
 
 }

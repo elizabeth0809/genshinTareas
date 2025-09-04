@@ -15,14 +15,22 @@ return new class extends Migration
         $table->id();
         $table->string('nombre');
         $table->text('descripcion');
-        $table->integer('tipo_arma');
-        $table->integer('tipo');
-        $table->integer('elemento');
-        $table->integer('nacion');
         $table->enum('genero', ['masculino', 'femenino']);
-       $table->integer('rareza'); // ejemplo: 4 o 5
+        $table->integer('rareza'); // ejemplo: 4 o 5
         $table->string('img'); // puede ser URL o path
         $table->timestamps();
+
+
+        $table->unsignedBigInteger('elemento');
+        $table->unsignedBigInteger('tipo');
+        $table->unsignedBigInteger('tipo_arma');
+        $table->unsignedBigInteger('nacion');
+
+        // Agregar las foreign keys
+            $table->foreign('elemento')->references('id')->on('elementos')->onDelete('cascade');
+            $table->foreign('tipo')->references('id')->on('tipo_personaje')->onDelete('cascade');
+            $table->foreign('tipo_arma')->references('id')->on('tipo_arma')->onDelete('cascade');
+            $table->foreign('nacion')->references('id')->on('nacion')->onDelete('cascade');
     });
 }
 

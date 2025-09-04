@@ -19,6 +19,11 @@ return new class extends Migration
             $table->integer('rareza');
             $table->string('img');
             $table->timestamps();
+
+            $table->unsignedBigInteger('tipo_arma');
+            //foreng keys
+            $table->foreign('tipo_arma')->references('id')->on('tipo_arma')->onDelete('cascade');
+
         });
     }
 
