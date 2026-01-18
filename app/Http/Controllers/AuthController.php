@@ -76,7 +76,15 @@ class AuthController extends Controller
         ]);
     }
 
- 
+public function logout(Request $request)
+    {
+        $request->user()->token()->revoke();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Successfully logged out'
+        ]);
+    }
 
     public function user(Request $request)
     {
